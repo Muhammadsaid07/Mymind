@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow border-0">
+                <div class="card-body p-4">
+                    <h2 class="text-center text-primary mb-4">Edit Profile</h2>
+                    
+                    <form method="post" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <!-- First Name -->
+                        <div class="mb-3">
+                            <label for="id_first_name" class="form-label">First Name</label>
+                            {{ user_form.first_name }}
+                        </div>
+
+                        <!-- Last Name -->
+                        <div class="mb-3">
+                            <label for="id_last_name" class="form-label">Last Name</label>
+                            {{ user_form.last_name }}
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label for="id_email" class="form-label">Email</label>
+                            {{ user_form.email }}
+                        </div>
+
+                        <!-- Bio -->
+                        <div class="mb-3">
+                            <label for="id_bio" class="form-label">Bio</label>
+                            {{ profile_form.bio }}
+                        </div>
+
+                        <!-- Avatar -->
+                        <div class="mb-3">
+                            <label for="id_avatar" class="form-label">Avatar</label>
+                            {{ profile_form.avatar }}
+                            
+                            {% if request.user.profile.avatar %}
+                                <div class="mt-2">
+                                    <img src="{{ request.user.profile.avatar.url }}" 
+                                         alt="Current Avatar" 
+                                         class="img-thumbnail" 
+                                         style="max-width: 150px;">
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100">Save</button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <a href="{% url 'home' %}" class="btn btn-outline-secondary">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

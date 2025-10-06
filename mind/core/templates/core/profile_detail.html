@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <!-- Profile Card -->
+        <div class="col-md-4">
+            <div class="card mb-4 shadow-sm">
+                <div class="card-body text-center">
+                    {% if profile and profile.avatar %}
+                        <img src="{{ profile.avatar.url }}" alt="Avatar" class="rounded-circle mb-3" style="width:120px;height:120px;object-fit:cover;">
+                    {% else %}
+                        <div class="rounded-circle bg-secondary text-white d-inline-flex align-items-center justify-content-center mb-3" style="width:120px;height:120px;font-size:36px;">
+                            {{ user_obj.username|slice:":1"|upper }}
+                        </div>
+                    {% endif %}
+                    <h4 class="fw-bold">{{ user_obj.get_full_name|default:user_obj.username }}</h4>
+                    <p class="text-muted">{{ profile.bio|default:"No bio yet." }}</p>
+                    <div class="d-flex justify-content-center gap-3 mt-3">
+                        <div><strong>{{ total_posts }}</strong><div class="text-muted small">Posts</div></div>
+                        <div><strong>{{ total_upvotes }}</strong><div class="text-muted small">Upvotes (recent)</div></div>
+                    </div>
+                    {% if request.user == user_obj %}
+                        <a href="{% url 'edit_profile' %}" class="btn btn-outline-primary btn-sm mt-3 w-100">Edit Profile</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Posts -->
+        <div class="col-md-8">
+            <div class="mb-3">
+                <h3 class="mb-0">Recent Posts</h3>
+                <p class="text-muted small">Latest ideas and advice from {{ user_obj.username }}</p>
+            </div>
+            {% for post in posts %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h5 class="card-title"><a href="{% url 'post_detail' post.pk %}">{{ post.title }}</a></h5>
+                        <p class="card-text text-truncate">{{ post.content|truncatechars:180 }}</p>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="small text-muted">Category: {% if post.category %}{{ post.category.name }}{% else %}—{% endif %}</div>
+                            <div>
+                                <span class="badge bg-success">{{ post.upvotes }} ↑</span>
+                                <span class="badge bg-danger">{{ post.downvotes }} ↓</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-muted">No posts yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
